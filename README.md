@@ -32,6 +32,13 @@ the way it would from a laptop. Both droplets have a Cloud Firewall attached by
 droplet ID plus a host nftables default-drop, and `02-harden.sh` proves from
 outside that a test listener is unreachable before anything else is installed.
 
+The order matters: firewall first, then the service. `01-create.sh` attaches the
+Cloud Firewalls by droplet ID and applies the host default-drop from cloud-init
+`bootcmd` (inline, because `bootcmd` runs before `write_files`). `02-harden.sh`
+installs the final host rules and proves from outside that a test port is
+closed; it exits non-zero if not, and only then does `03-service.sh` install
+nginx. If the check fails, run `99-destroy.sh` instead of continuing.
+
 ## Run it
 
 You need `doctl` (authenticated), `nmap`, `python3`, a Tailscale tailnet where

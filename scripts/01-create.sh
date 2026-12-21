@@ -24,9 +24,13 @@ write_files:
           ip saddr $ADMIN_IP tcp dport 22 accept
         }
       }
+# bootcmd runs BEFORE write_files, so the early rules are inline here, not
+# read from /etc/nftables.conf (which does not exist yet at that point).
 bootcmd:
-  - [ sh, -c, "nft -f /etc/nftables.conf || true" ]
+  - [ sh, -c, "nft add table inet lab && nft add chain inet lab input '{ type filter hook input priority -10; policy drop; }' && nft add rule inet lab input iif lo accept && nft add rule inet lab input ct state established,related accept && nft add rule inet lab input ip saddr $ADMIN_IP tcp dport 22 accept" ]
+# runcmd: load the same rules from the file (fails loudly) and keep them across reboots
 runcmd:
+  - [ nft, -f, /etc/nftables.conf ]
   - [ systemctl, enable, --now, nftables ]
 UD
 
