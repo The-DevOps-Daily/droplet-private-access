@@ -22,5 +22,5 @@ for p in "direct http://$SERVER_IP:8080" "wg http://$WG_SERVER:8080" "ts http://
   ok=$(cli "n=0; for i in \$(seq 1 20); do [ \"\$(curl -s -m 2 $2/ping)\" = pong ] && n=\$((n+1)); sleep 0.5; done; echo \$n")
   echo "$1: $ok/20 requests answered"
 done
-echo "tailscale path: $(cli "tailscale ping -c 3 $TS_SERVER_IP 2>&1 | tail -1" | sed -E 's/via [0-9.]+:[0-9]+/via <public ip:port>/; s/100\.[0-9.]+/<tailscale-ip>/; s/DERP\(([a-z]+)\)/DERP(<region>)/')"
+echo "tailscale path: $(cli "tailscale ping -c 3 $TS_SERVER_IP 2>&1 | tail -1" | sed -E 's/via $SERVER_IP:[0-9]+/via <server-public-ip:port>/; s/via [0-9.]+:[0-9]+/via <other-ip:port>/; s/100\.[0-9.]+/<tailscale-ip>/; s/DERP\(([a-z]+)\)/DERP(<region>)/')"
 } | tee "$o"

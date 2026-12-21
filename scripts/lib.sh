@@ -14,7 +14,7 @@ SSHO=(-o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$ROOT/.known_ho
 srv() { ssh "${SSHO[@]}" "root@$SERVER_IP" "$@"; }
 cli() { ssh "${SSHO[@]}" "root@$CLIENT_IP" "$@"; }
 setenv() { # setenv KEY VALUE: add or replace a line in lab.env
-  touch "$ENVF"; chmod 600 "$ENVF"
+  umask 077; touch "$ENVF"; chmod 600 "$ENVF"
   grep -v "^$1=" "$ENVF" > "$ENVF.tmp" || true; echo "$1=$2" >> "$ENVF.tmp"; mv "$ENVF.tmp" "$ENVF"; export "$1=$2"
 }
 now() { date +%s.%N; }

@@ -15,11 +15,12 @@ for run in $(seq 1 "$RUNS"); do
         | sed "s/^/$m,$run,icmp,/" >> "$out"
     fi
     # warm: 51 requests on one connection, drop the first (it pays for the connect)
-    cli "curl -s -o /dev/null $(printf "${URL[$m]}/ping %.0s" $(seq 51)) -w '%{time_total}\n' | tail -n +2" \
-      | awk -v p="$m,$run,warm," '{printf "%s%.3f\n", p, $1*1000}' >> "$out"
-    cli "for i in \$(seq 20); do curl -s -o /dev/null -w '%{time_total}\n' ${URL[$m]}/ping; done" \
-      | awk -v p="$m,$run,cold," '{printf "%s%.3f\n", p, $1*1000}' >> "$out"
+    # one -o per URL, otherwise curl prints the later bodies into this stream
+    cli "curl -s $(printf -- "-o /dev/null ${URL[$m]}/ping %.0s" $(seq 51)) -w '%{http_code} %{time_total}\n' | tail -n +2" \
+      | awk -v p="$m,$run,warm," '$1 == 200 {printf "%s%.3f\n", p, $2*1000}' >> "$out"
+    cli "for i in \$(seq 20); do curl -s -o /dev/null -w '%{http_code} %{time_total}\n' ${URL[$m]}/ping; done" \
+      | awk -v p="$m,$run,cold," '$1 == 200 {printf "%s%.3f\n", p, $2*1000}' >> "$out"
   done
   log "latency run $run done"
 done
-cli "tailscale status | grep -E 'dpa-server' | sed -E 's/[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+(:[0-9]+)?/<ip>/g'" > "$ROOT/results/raw/tailscale-path.txt" || true
+cli "tailscale status | grep -E 'dpa-server' | sed -E 's/$SERVER_IP/<server-public-ip>/g; s/[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/<other-ip>/g'" > "$ROOT/results/raw/tailscale-path.txt" || true

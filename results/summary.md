@@ -7,18 +7,18 @@ Medians; spread in brackets. Raw data in `raw/`.
 | Path | metric | median | per-run medians | p90 | samples |
 |---|---|---|---|---|---|
 | Direct (IP allowlist) | icmp | 0.8 | 0.68-0.91 | 1.58 | 100 |
-| Direct (IP allowlist) | warm | 0.2 | 0.20-0.34 | 0.89 | 500 |
+| Direct (IP allowlist) | warm | 0.66 | 0.56-1.20 | 1.30 | 250 |
 | Direct (IP allowlist) | cold | 2.42 | 1.93-2.95 | 3.91 | 100 |
 | WireGuard | icmp | 1.07 | 0.99-1.10 | 1.29 | 100 |
-| WireGuard | warm | 0.26 | 0.26-0.30 | 0.87 | 500 |
+| WireGuard | warm | 0.73 | 0.70-0.81 | 1.01 | 250 |
 | WireGuard | cold | 2.11 | 1.91-2.38 | 2.56 | 100 |
 | Tailscale | icmp | 1.58 | 1.34-1.82 | 2.09 | 100 |
-| Tailscale | warm | 0.39 | 0.39-0.68 | 2.11 | 500 |
+| Tailscale | warm | 1.47 | 1.08-1.95 | 3.23 | 250 |
 | Tailscale | cold | 3.42 | 2.90-7.48 | 8.24 | 100 |
-| Cloudflare quick tunnel | warm | 7.79 | 7.79-9.27 | 31.98 | 500 |
+| Cloudflare quick tunnel | warm | 22.19 | 20.26-23.26 | 38.12 | 250 |
 | Cloudflare quick tunnel | cold | 105.29 | 97.64-109.49 | 138.13 | 100 |
 
-## Throughput, 100 MB download (Mbit/s)
+## Throughput, 100 MiB download (Mbit/s)
 
 | Path | median | min-max | runs |
 |---|---|---|---|
@@ -57,7 +57,7 @@ SSH answered again after a median 28.0 s; cloudflared logged its first registere
 | Tailscale | 1.45 | 0.0-2.7 | 6/6 | 2 |
 | Cloudflare quick tunnel | 0.0 | 0.0-0.0 | 6/6 | 6 |
 
-## CPU busy during 5 x 100 MB downloads (%, one sample each)
+## CPU busy during 5 x 100 MiB downloads (%, one sample each)
 
 | Path | server | client | Mbit/s |
 |---|---|---|---|

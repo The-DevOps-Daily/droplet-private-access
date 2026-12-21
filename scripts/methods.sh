@@ -80,7 +80,7 @@ systemctl daemon-reload && systemctl enable -q --now cf-quick"
   setenv CF_URL "$(cf_url "$since")"
   mark configured
   # when the hostname resolves at a public resolver (bypasses the client's cache)
-  cli "h=${CF_URL#https://}; for i in \$(seq 1 240); do [ -n \"\$(dig +short @1.1.1.1 \$h A)\" ] && exit 0; sleep 0.5; done"
+  cli "h=${CF_URL#https://}; for i in \$(seq 1 240); do [ -n \"\$(dig +short @1.1.1.1 \$h A)\" ] && exit 0; sleep 0.5; done; exit 1"
   mark dns
   wait_ok "$CF_URL/ping"
 }

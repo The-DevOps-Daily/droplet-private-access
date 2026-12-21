@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The "private service": nginx serving a tiny /ping and a 100 MB random file.
+# The "private service": nginx serving a tiny /ping and a 100 MiB random file.
 # It listens only on loopback (for cloudflared), the WireGuard and Tailscale
 # addresses, and the public IP for the direct baseline (allowlisted to the client).
 . "$(dirname "$0")/lib.sh"

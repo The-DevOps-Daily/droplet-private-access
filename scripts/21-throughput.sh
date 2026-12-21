@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Download the 100 MB random file through each path, RUNS rounds, methods interleaved.
+# Download the 100 MiB random file through each path, RUNS rounds, methods interleaved.
 # Output: results/raw/throughput.csv  method,run,mbit_s,seconds
 . "$(dirname "$0")/lib.sh"
 RUNS="${RUNS:-5}"; out="$ROOT/results/raw/throughput.csv"

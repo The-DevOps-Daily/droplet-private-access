@@ -38,7 +38,7 @@ if lat:
 tp = defaultdict(list)
 for r in rows("throughput.csv"): tp[r["method"]].append(float(r["mbit_s"]))
 if tp:
-    md += ["## Throughput, 100 MB download (Mbit/s)", "", "| Path | median | min-max | runs |", "|---|---|---|---|"]
+    md += ["## Throughput, 100 MiB download (Mbit/s)", "", "| Path | median | min-max | runs |", "|---|---|---|---|"]
     for m in ORDER:
         if tp.get(m):
             v = tp[m]; out.setdefault("throughput", {})[m] = {"median": med(v), "min": min(v), "max": max(v), "n": len(v)}
@@ -85,10 +85,10 @@ for name, title, extra in (("reboot.csv", "Server reboot: seconds after `reboot`
         md.append(f"\nSSH answered again after a median {med(sshb)} s; cloudflared logged its first registered tunnel connection after {med(reg)} s.")
     md.append("")
 
-# CPU during five back-to-back 100 MB downloads (one sample per path)
+# CPU during five back-to-back 100 MiB downloads (one sample per path)
 cpu = rows("cpu.csv")
 if cpu:
-    md += ["## CPU busy during 5 x 100 MB downloads (%, one sample each)", "", "| Path | server | client | Mbit/s |", "|---|---|---|---|"]
+    md += ["## CPU busy during 5 x 100 MiB downloads (%, one sample each)", "", "| Path | server | client | Mbit/s |", "|---|---|---|---|"]
     for r in cpu:
         md.append(f"| {NAMES[r['method']]} | {r['server_busy_pct']} | {r['client_busy_pct']} | {r['mbit_s']} |")
         out.setdefault("cpu", {})[r["method"]] = {k: float(v) for k, v in r.items() if k != "method"}
