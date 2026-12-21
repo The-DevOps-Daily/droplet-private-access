@@ -1,0 +1,5 @@
+# lab.env holds IPs, droplet IDs and tunnel hostnames: never commit it
+lab.env
+results/private/
+*.key
+.known_hosts

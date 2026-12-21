@@ -1,0 +1,234 @@
+{
+ "latency": {
+  "direct": {
+   "icmp": {
+    "median": 0.8,
+    "run_min": 0.68,
+    "run_max": 0.91,
+    "p90": 1.58,
+    "n": 100
+   },
+   "warm": {
+    "median": 0.2,
+    "run_min": 0.2,
+    "run_max": 0.34,
+    "p90": 0.89,
+    "n": 500
+   },
+   "cold": {
+    "median": 2.42,
+    "run_min": 1.93,
+    "run_max": 2.95,
+    "p90": 3.91,
+    "n": 100
+   }
+  },
+  "wg": {
+   "icmp": {
+    "median": 1.07,
+    "run_min": 0.99,
+    "run_max": 1.1,
+    "p90": 1.29,
+    "n": 100
+   },
+   "warm": {
+    "median": 0.26,
+    "run_min": 0.26,
+    "run_max": 0.3,
+    "p90": 0.87,
+    "n": 500
+   },
+   "cold": {
+    "median": 2.11,
+    "run_min": 1.91,
+    "run_max": 2.38,
+    "p90": 2.56,
+    "n": 100
+   }
+  },
+  "ts": {
+   "icmp": {
+    "median": 1.58,
+    "run_min": 1.34,
+    "run_max": 1.82,
+    "p90": 2.09,
+    "n": 100
+   },
+   "warm": {
+    "median": 0.39,
+    "run_min": 0.39,
+    "run_max": 0.68,
+    "p90": 2.11,
+    "n": 500
+   },
+   "cold": {
+    "median": 3.42,
+    "run_min": 2.9,
+    "run_max": 7.48,
+    "p90": 8.24,
+    "n": 100
+   }
+  },
+  "cf": {
+   "warm": {
+    "median": 7.79,
+    "run_min": 7.79,
+    "run_max": 9.27,
+    "p90": 31.98,
+    "n": 500
+   },
+   "cold": {
+    "median": 105.29,
+    "run_min": 97.64,
+    "run_max": 109.49,
+    "p90": 138.13,
+    "n": 100
+   }
+  }
+ },
+ "throughput": {
+  "direct": {
+   "median": 2373.8,
+   "min": 2272.3,
+   "max": 2576.9,
+   "n": 5
+  },
+  "wg": {
+   "median": 504.3,
+   "min": 488.5,
+   "max": 509.5,
+   "n": 5
+  },
+  "ts": {
+   "median": 838.7,
+   "min": 590.7,
+   "max": 886.5,
+   "n": 5
+  },
+  "cf": {
+   "median": 462.7,
+   "min": 399.3,
+   "max": 528.2,
+   "n": 5
+  }
+ },
+ "setup": {
+  "wg": {
+   "seconds": 24.3,
+   "installed_s": 17.3,
+   "configured_s": 23.2,
+   "min": 23.6,
+   "max": 33.6,
+   "n": 5
+  },
+  "ts": {
+   "seconds": 31.9,
+   "installed_s": 21.3,
+   "configured_s": 24.9,
+   "min": 27.9,
+   "max": 37.6,
+   "n": 5
+  },
+  "cf": {
+   "seconds": 17.8,
+   "installed_s": 4.2,
+   "configured_s": 11.9,
+   "dns_s": 16.7,
+   "min": 16.3,
+   "max": 36.4,
+   "n": 4
+  }
+ },
+ "reboot": {
+  "direct": {
+   "median": 21.2,
+   "min": 21.1,
+   "max": 24.1,
+   "recovered": 3,
+   "never_failed": 0,
+   "runs": 3
+  },
+  "wg": {
+   "median": 23.8,
+   "min": 23.3,
+   "max": 29.8,
+   "recovered": 3,
+   "never_failed": 0,
+   "runs": 3
+  },
+  "ts": {
+   "median": 28.3,
+   "min": 28.0,
+   "max": 30.1,
+   "recovered": 3,
+   "never_failed": 0,
+   "runs": 3
+  },
+  "cf": {
+   "median": 47.8,
+   "min": 30.3,
+   "max": 91.6,
+   "recovered": 3,
+   "never_failed": 0,
+   "runs": 3
+  },
+  "ssh_back_median": 28.0,
+  "tunnel_registered_median": 28.8
+ },
+ "netchange": {
+  "direct": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0,
+   "recovered": 6,
+   "never_failed": 6,
+   "runs": 6
+  },
+  "wg": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0,
+   "recovered": 6,
+   "never_failed": 6,
+   "runs": 6
+  },
+  "ts": {
+   "median": 1.45,
+   "min": 0.0,
+   "max": 2.7,
+   "recovered": 6,
+   "never_failed": 2,
+   "runs": 6
+  },
+  "cf": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0,
+   "recovered": 6,
+   "never_failed": 6,
+   "runs": 6
+  }
+ },
+ "cpu": {
+  "direct": {
+   "server_busy_pct": 8.0,
+   "client_busy_pct": 31.0,
+   "mbit_s": 2051.0
+  },
+  "wg": {
+   "server_busy_pct": 46.0,
+   "client_busy_pct": 89.0,
+   "mbit_s": 476.0
+  },
+  "ts": {
+   "server_busy_pct": 43.0,
+   "client_busy_pct": 76.0,
+   "mbit_s": 840.0
+  },
+  "cf": {
+   "server_busy_pct": 62.0,
+   "client_busy_pct": 19.0,
+   "mbit_s": 500.0
+  }
+ }
+}

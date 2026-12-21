@@ -1,0 +1,6 @@
+server cloud firewall inbound rules now: 1 (SSH from the admin IP only)
+direct: 0/20 requests answered
+wg: 0/20 requests answered
+ts: 20/20 requests answered
+cf: 20/20 requests answered
+tailscale path: pong from dpa-server-7 (<tailscale-ip>) via <public ip:port> in 1ms

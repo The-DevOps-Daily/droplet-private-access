@@ -1,0 +1,1 @@
+<ip>    dpa-server-7            tagged-devices                  linux  active; direct <ip>, tx 135660 rx 181420  

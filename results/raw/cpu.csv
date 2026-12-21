@@ -1,0 +1,5 @@
+method,server_busy_pct,client_busy_pct,mbit_s
+direct,8,31,2051
+wg,46,89,476
+ts,43,76,840
+cf,62,19,500

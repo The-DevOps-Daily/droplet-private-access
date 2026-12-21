@@ -1,0 +1,50 @@
+## from the admin machine: TCP top 1000 + UDP 51820,41641
+Nmap scan report for <server>
+Not shown: 999 filtered tcp ports (no-response)
+PORT   STATE SERVICE
+22/tcp open  ssh
+
+Nmap scan report for <server>
+
+PORT      STATE         SERVICE
+41641/udp open|filtered unknown
+51820/udp open|filtered unknown
+
+
+## from the client: TCP top 1000 + UDP 51820,41641
+Nmap scan report for <server>
+All 1000 scanned ports on <server> are in ignored states.
+Not shown: 1000 filtered tcp ports (no-response)
+
+Nmap scan report for <server>
+
+PORT      STATE         SERVICE
+41641/udp open|filtered unknown
+51820/udp open|filtered unknown
+
+
+## listening sockets on the server
+tcp 0.0.0.0:22
+tcp 10.44.0.1:8080
+tcp <tailscale-ip>%tailscale0:38815
+tcp <tailscale-ip>:8080
+tcp 127.0.0.1:20241
+tcp 127.0.0.1:8080
+tcp 127.0.0.53%lo:53
+tcp 127.0.0.54:53
+tcp <server>:8080
+tcp [::]:22
+tcp [<tailscale-ip6>]%tailscale0:60918
+udp *:52899
+udp 0.0.0.0:41641
+udp 0.0.0.0:51820
+udp 127.0.0.53%lo:53
+udp 127.0.0.54:53
+udp [::]:41641
+udp [::]:51820
+
+## the quick-tunnel URL fetched from the admin machine (not allowlisted anywhere)
+GET <quick-tunnel-url>/ping -> HTTP 200
+## direct :8080 from the admin machine
+HTTP 000
+timed out
